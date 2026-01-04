@@ -1,8 +1,10 @@
 ﻿using NUglify;
+using NUglify.JavaScript;
 using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Text;
 using WebCompiler.Configuration.Settings;
 
 namespace WebCompiler.Compile
@@ -31,7 +33,24 @@ namespace WebCompiler.Compile
             UglifyResult minifiedJs;
             try
             {
-                minifiedJs = Uglify.Js(content, settings);
+                CodeSettings s = settings;
+
+                var stringBuilder = new StringBuilder();
+
+                using (var tw = new StringWriter(stringBuilder))
+                {
+                    var sourcemap = new V3SourceMap(tw);
+                    sourcemap.StartPackage(file, file + ".map");
+                    s.SymbolsMap = sourcemap;
+                    
+                    minifiedJs = Uglify.Js(content, s);
+
+                    sourcemap.EndPackage();
+                    sourcemap.Dispose();
+                }
+
+                File.WriteAllText(Path.Combine(Path.GetDirectoryName(output_file), file + ".map"), stringBuilder.ToString());
+
             }
             catch (Exception e)
             {

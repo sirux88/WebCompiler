@@ -1,0 +1,9 @@
+{
+  "profiles": {
+    "WebCompiler": {
+      "commandName": "Project",
+      "commandLineArgs": ".\\Scripts\\ -r -p disable -c .\\excubowebcompiler.json",
+      "workingDirectory": "C:\\Users\\Matthias\\source\\repos\\Heron.MudCalendar\\Heron.MudCalendar"
+    }
+  }
+}

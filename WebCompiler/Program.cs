@@ -201,6 +201,8 @@ File format to specify compiler configuration (-c|--config):
 			var recurse = args.Contains("-r") || args.Contains("--recursive");
 			var base_path = GetCommonBase(file_arguments);
 			var compilers = new Compilers(config, base_path);
+
+			List<string?> files = new List<string?>();
 			foreach (var item in file_arguments)
 			{
 				if (Directory.Exists(item))
@@ -212,6 +214,10 @@ File format to specify compiler configuration (-c|--config):
 					}
 					foreach (var file in Helpers.FileFolderHelpers.RecurseRespectingExclusions(item, config.CompilerSettings.Ignore))
 					{
+						files.Add(file);
+
+                        continue;
+
 						var result = compilers.TryCompile(file);
 						if (result.Errors != null)
 						{
@@ -235,6 +241,8 @@ File format to specify compiler configuration (-c|--config):
 							continue;
 						}
 					}
+					files.Add(item);
+					continue;
 					var result = compilers.TryCompile(item);
 					if (result.Errors != null)
 					{

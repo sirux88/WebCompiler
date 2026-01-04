@@ -2,6 +2,7 @@
 using System.IO;
 using WebCompiler.Configuration;
 using System.Collections.Generic;
+using System.Linq;
 
 namespace WebCompiler.Compile
 {
@@ -31,6 +32,29 @@ namespace WebCompiler.Compile
             cleanup = !config.Output.Preserve ? new Cleaner() : terminating_compiler;
         }
         private static CompilationStep Compile(string file) => new CompilationStep(file);
+
+
+        public List<CompilationStep> TryCompile(List<string> files)
+        {
+            foreach (var group in files.GroupBy(X => Path.GetExtension(X)?.ToUpperInvariant()))
+            {
+                switch (group.Key)
+                {
+                    case ".JS" when js_minifier != terminating_compiler:
+                        if (true)
+                        {
+                            string joined = string.Join(Environment.NewLine, group.Select(X => File.ReadAllLines(X));
+                        }
+                        
+                        
+                }
+            }
+
+            return null;
+        }
+
+
+
         public CompilationStep TryCompile(string file)
         {
             switch (Path.GetExtension(file)?.ToUpperInvariant())
